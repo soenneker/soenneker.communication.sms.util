@@ -46,6 +46,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Communication.Sms.Client" Version="11.0.1828" />
+        <PackageReference Include="Soenneker.Communication.Sms.Client" Version="11.0.1829" />
     </ItemGroup>
 </Project>
