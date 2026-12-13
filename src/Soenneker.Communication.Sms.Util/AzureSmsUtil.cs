@@ -38,8 +38,10 @@ public sealed class AzureSmsUtil : IAzureSmsUtil
 
         SmsSendResult result = response.Value;
 
-        _logger.LogDebug("Sms id: {messageId}", result.MessageId);
-        _logger.LogDebug("Send Result Successful: {successful}", result.Successful);
+        if (_logger.IsEnabled(LogLevel.Debug))
+            _logger.LogDebug("Sms id: {messageId}", result.MessageId);
+        if (_logger.IsEnabled(LogLevel.Debug))
+            _logger.LogDebug("Send Result Successful: {successful}", result.Successful);
 
         return result;
     }
