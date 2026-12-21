@@ -12,6 +12,11 @@ namespace Soenneker.Communication.Sms.Util;
 /// <inheritdoc cref="IAzureSmsUtil"/>
 public sealed class AzureSmsUtil : IAzureSmsUtil
 {
+    private static readonly Action<ILogger, string, Exception?> _logMessageId =
+        LoggerMessage.Define<string>(LogLevel.Debug, default, "Sms id: {messageId}", new LogDefineOptions { SkipEnabledCheck = true });
+    private static readonly Action<ILogger, bool, Exception?> _logResult =
+        LoggerMessage.Define<bool>(LogLevel.Debug, default, "Send Result Successful: {successful}", new LogDefineOptions { SkipEnabledCheck = true });
+
     private readonly ISmsClientUtil _smsClientUtil;
     private readonly ILogger<AzureSmsUtil> _logger;
 
@@ -39,9 +44,9 @@ public sealed class AzureSmsUtil : IAzureSmsUtil
         SmsSendResult result = response.Value;
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Sms id: {messageId}", result.MessageId);
+            _logMessageId(_logger, result.MessageId, null);
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Send Result Successful: {successful}", result.Successful);
+            _logResult(_logger, result.Successful, null);
 
         return result;
     }
